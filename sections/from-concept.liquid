@@ -1,0 +1,112 @@
+<section class="section section--cream" id="services">
+  <div class="container">
+
+    <div class="section__header">
+      <span class="eyebrow">What We Do</span>
+      <h2>From Concept to Launch</h2>
+      <div class="divider"></div>
+      <p>
+        Gradiont handles the full spectrum — strategy, design, and engineering — so your product ships polished, on time, and built to scale.
+      </p>
+    </div>
+
+    <div class="grid grid--3">
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'service' -%}
+          <div class="service-card" {{ block.shopify_attributes }}>
+            <div class="service-card__icon">{{ block.settings.icon | default: '🎨' }}</div>
+            <h3 class="service-card__title">{{ block.settings.title }}</h3>
+            <p class="service-card__desc">{{ block.settings.description }}</p>
+            {%- if block.settings.skills != blank -%}
+              <div class="service-card__skills">
+                {%- assign skills = block.settings.skills | split: ',' -%}
+                {%- for skill in skills -%}
+                  <span class="skill-tag">{{ skill | strip }}</span>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+    </div>
+
+    <div class="text-center mt-lg">
+      <a href="/pages/services" class="btn btn--outline">View All Services</a>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "From Concept",
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Service Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Emoji icon",
+          "default": "🎨"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Service title",
+          "default": "Design Engineering"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Bridges design and code with production-ready UI components, accessible interfaces, and Figma-to-code workflows that developers actually want to use."
+        },
+        {
+          "type": "text",
+          "id": "skills",
+          "label": "Skills (comma-separated)",
+          "default": "Figma, React, Design Systems, HTML/CSS"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "From Concept",
+      "blocks": [
+        {
+          "type": "service",
+          "settings": {
+            "icon": "🎨",
+            "title": "Design Engineering",
+            "description": "Bridges design and code with production-ready UI components, accessible interfaces, and Figma-to-code workflows that developers actually want to use.",
+            "skills": "Figma, React, Design Systems, Component Libraries, HTML/CSS"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "icon": "🤖",
+            "title": "AI Product Design",
+            "description": "Designing AI-powered products with practical UX that makes intelligent features feel intuitive and human — not overwhelming or abstract.",
+            "skills": "AI UX, Prompt Engineering, Claude, ChatGPT, Workflow Design"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "icon": "🚀",
+            "title": "Full-Stack Builds",
+            "description": "End-to-end digital products from database to polished UI. Strategy, design, and engineering under one roof — shipped on time and built to last.",
+            "skills": "Supabase, Firebase, Vercel, Stripe, Shopify, React"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

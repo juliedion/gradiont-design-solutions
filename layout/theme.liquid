@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page_description | default: shop.description | escape }}">
+
+  <title>
+    {%- if template.name == 'index' -%}
+      {{ shop.name }} — Design Engineering & Creative Studio
+    {%- else -%}
+      {{ page_title }} · {{ shop.name }}
+    {%- endif -%}
+  </title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+  {{ content_for_header }}
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+  <style>
+    /* Shopify pay button resets */
+    .shopify-payment-button { margin-top: 1rem; }
+  </style>
+</head>
+
+<body class="template-{{ template.name }}">
+
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+
+  <main id="main-content">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  {{ 'theme.js' | asset_url | script_tag }}
+
+</body>
+</html>

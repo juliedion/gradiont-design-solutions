@@ -1,0 +1,140 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "ribbon": {
+      "type": "ribbon",
+      "settings": {}
+    },
+    "from-concept": {
+      "type": "from-concept",
+      "blocks": {
+        "service-1": {
+          "type": "service",
+          "settings": {
+            "icon": "🎨",
+            "title": "Design Engineering",
+            "description": "Bridges design and code with production-ready UI components, accessible interfaces, and Figma-to-code workflows that developers actually want to use.",
+            "skills": "Figma, React, Design Systems, Component Libraries, HTML/CSS"
+          }
+        },
+        "service-2": {
+          "type": "service",
+          "settings": {
+            "icon": "🤖",
+            "title": "AI Product Design",
+            "description": "Designing AI-powered products with practical UX that makes intelligent features feel intuitive and human — not overwhelming or abstract.",
+            "skills": "AI UX, Prompt Engineering, Claude, ChatGPT, Workflow Design"
+          }
+        },
+        "service-3": {
+          "type": "service",
+          "settings": {
+            "icon": "🚀",
+            "title": "Full-Stack Builds",
+            "description": "End-to-end digital products from database to polished UI. Strategy, design, and engineering under one roof — shipped on time and built to last.",
+            "skills": "Supabase, Firebase, Vercel, Stripe, Shopify, React"
+          }
+        }
+      },
+      "blocks_order": ["service-1", "service-2", "service-3"],
+      "settings": {}
+    },
+    "products-built": {
+      "type": "products-built",
+      "blocks": {
+        "project-1": {
+          "type": "project",
+          "settings": {
+            "icon": "📺",
+            "category": "Enterprise UX · 2021–2024",
+            "title": "Charter Spectrum",
+            "description": "End-to-end UX/UI for Mobile, Residential, and SMB platforms serving millions of users across the US.",
+            "highlight": "~35% SEO improvement across redesigned flows",
+            "tags": "AEM, Figma Design Systems, Millions of Users"
+          }
+        },
+        "project-2": {
+          "type": "project",
+          "settings": {
+            "icon": "🏃",
+            "category": "Full-Stack Product · 2025",
+            "title": "RunRaise",
+            "description": "Color Run fundraising platform for PTOs and PTAs with student registration, leaderboards, Stripe donations, and admin dashboards.",
+            "highlight": "Zero to launch in 6 weeks",
+            "tags": "Supabase, Stripe Connect, Vercel, React"
+          }
+        },
+        "project-3": {
+          "type": "project",
+          "settings": {
+            "icon": "🛒",
+            "category": "E-Commerce · 2024",
+            "title": "Fort Crazypants",
+            "description": "Shopify dropshipping store with full brand identity, TikTok ad creative, and Amazon Associates integration.",
+            "highlight": "Full brand identity + storefront in 3 weeks",
+            "tags": "Shopify, AutoDS, TikTok Ads, Amazon"
+          }
+        },
+        "project-4": {
+          "type": "project",
+          "settings": {
+            "icon": "📋",
+            "category": "Digital Product",
+            "title": "The PTA/PTO Shoppe",
+            "description": "E-commerce shop for PTO/PTA leaders featuring templates, resources, and digital tools for school communities.",
+            "highlight": "Recurring revenue digital product",
+            "tags": "E-Commerce, Digital Templates, UX Design"
+          }
+        },
+        "project-5": {
+          "type": "project",
+          "settings": {
+            "icon": "🏥",
+            "category": "0-to-1 Healthtech",
+            "title": "Resilix Telenursing",
+            "description": "Full 0-to-1 design and market launch for a telenursing platform in 18 months. 2019 GDUSA Award winner.",
+            "highlight": "GDUSA Award Winner 2019",
+            "tags": "UX Research, Prototyping, WCAG, Healthtech"
+          }
+        },
+        "project-6": {
+          "type": "project",
+          "settings": {
+            "icon": "🏫",
+            "category": "Web Build · Community",
+            "title": "Schalmont PTO Site",
+            "description": "Firebase/Firestore build with real-time data, custom directory, and GitHub auto-deploy. Grew to 2,500+ community followers.",
+            "highlight": "2,500+ community members",
+            "tags": "Firebase, Firestore, GitHub Actions, Community"
+          }
+        }
+      },
+      "blocks_order": ["project-1", "project-2", "project-3", "project-4", "project-5", "project-6"],
+      "settings": {}
+    },
+    "full-service-creative": {
+      "type": "full-service-creative",
+      "settings": {}
+    },
+    "about-julie": {
+      "type": "about-julie",
+      "settings": {}
+    },
+    "get-in-touch": {
+      "type": "get-in-touch",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "ribbon",
+    "from-concept",
+    "products-built",
+    "full-service-creative",
+    "about-julie",
+    "get-in-touch"
+  ]
+}

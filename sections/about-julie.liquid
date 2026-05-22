@@ -1,0 +1,84 @@
+<section class="section section--lg section--cream" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Image -->
+      <div class="about-image">
+        {%- if section.settings.photo != blank -%}
+          <img
+            src="{{ section.settings.photo | img_url: '800x' }}"
+            alt="Julie Dion — Gradiont Design Solutions"
+            loading="lazy"
+          >
+        {%- else -%}
+          <div class="about-image__placeholder">🎨</div>
+        {%- endif -%}
+      </div>
+
+      <!-- Content -->
+      <div>
+        <span class="eyebrow">The Studio</span>
+        <h2>Designer. Engineer.<br><em>Builder of things.</em></h2>
+        <div class="divider divider--left"></div>
+
+        <p class="lead">
+          {{ section.settings.bio_lead | default: "I've been shipping digital products end-to-end for 15+ years — and I still get excited every time something goes live." }}
+        </p>
+
+        <p style="color: var(--clr-brown); font-size: .95rem; margin-top: 1rem;">
+          {{ section.settings.bio_body | default: "My background runs from graphic design to UX to coding, which means I can hold a conversation with your stakeholders, your designers, and your engineers — and I know which trade-offs actually matter. I'm based in Albany, NY, working remotely with clients across the country." }}
+        </p>
+
+        <div class="about__award">
+          <span>⭐</span>
+          <div>
+            <strong>20 Most Outstanding Women of the Capital Region</strong>
+            Albany Business Review · 2024
+          </div>
+        </div>
+
+        <div class="about__values">
+          <div class="about__value">Passion-Driven Work</div>
+          <div class="about__value">Systems Thinker</div>
+          <div class="about__value">Research-First Approach</div>
+          <div class="about__value">Ship-Focused Mindset</div>
+        </div>
+
+        <div class="about__signature">Julie Dion</div>
+
+        <div style="margin-top: var(--space-md);">
+          <a href="/pages/about" class="btn btn--outline">Meet Julie →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Julie",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Julie's photo"
+    },
+    {
+      "type": "textarea",
+      "id": "bio_lead",
+      "label": "Lead bio text",
+      "default": "I've been shipping digital products end-to-end for 15+ years — and I still get excited every time something goes live."
+    },
+    {
+      "type": "textarea",
+      "id": "bio_body",
+      "label": "Main bio text",
+      "default": "My background runs from graphic design to UX to coding, which means I can hold a conversation with your stakeholders, your designers, and your engineers — and I know which trade-offs actually matter. I'm based in Albany, NY, working remotely with clients across the country."
+    }
+  ],
+  "presets": [
+    { "name": "About Julie" }
+  ]
+}
+{% endschema %}

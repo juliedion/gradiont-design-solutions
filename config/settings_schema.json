@@ -1,0 +1,75 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Gradiont Design Solutions",
+    "theme_version": "1.0.0",
+    "theme_author": "Julie Dion / Gradiont",
+    "theme_documentation_url": "https://gradiont.com",
+    "theme_support_url": "https://gradiont.com/pages/contact"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary accent",
+        "default": "#B8975A"
+      },
+      {
+        "type": "color",
+        "id": "color_dark",
+        "label": "Dark / background",
+        "default": "#1C1812"
+      },
+      {
+        "type": "color",
+        "id": "color_green",
+        "label": "Green accent",
+        "default": "#3A5040"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_linkedin",
+        "label": "LinkedIn URL"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "label": "Heading font",
+        "default": "cormorant_garamond_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Body font",
+        "default": "helvetica_neue_n4"
+      }
+    ]
+  }
+]

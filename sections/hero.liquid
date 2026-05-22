@@ -1,0 +1,97 @@
+<section class="hero" aria-label="Hero">
+  {%- if section.settings.background_image != blank -%}
+    <div class="hero__bg" style="background-image: url('{{ section.settings.background_image | img_url: '2000x' }}');"></div>
+  {%- endif -%}
+
+  <div class="hero__content">
+    <span class="eyebrow hero__eyebrow">{{ section.settings.eyebrow | default: 'Boutique Design Studio · Albany, NY' }}</span>
+
+    <h1 class="hero__title">
+      {{ section.settings.title | default: 'We design it.<br>We build it.<br>We <em>ship</em> it.' }}
+    </h1>
+
+    <p class="hero__desc">
+      {{ section.settings.description | default: "Gradiont is Julie Dion's boutique studio for design engineering, AI-powered products, and full-stack builds — from first sketch to final deploy." }}
+    </p>
+
+    <div class="hero__actions">
+      <a href="{{ section.settings.cta_primary_url | default: '/pages/contact' }}" class="btn btn--gold">
+        {{ section.settings.cta_primary_label | default: 'Start a Project' }}
+      </a>
+      <a href="{{ section.settings.cta_secondary_url | default: '/pages/work' }}" class="btn btn--outline-light">
+        {{ section.settings.cta_secondary_label | default: 'See Our Work →' }}
+      </a>
+    </div>
+
+    <div class="hero__stats">
+      <div>
+        <div class="hero__stat-num">15+</div>
+        <div class="hero__stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="hero__stat-num">24</div>
+        <div class="hero__stat-label">Industry Awards</div>
+      </div>
+      <div>
+        <div class="hero__stat-num">M+</div>
+        <div class="hero__stat-label">Users Reached</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Boutique Design Studio · Albany, NY"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Headline",
+      "default": "<p>We design it.<br>We build it.<br>We <em>ship</em> it.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Gradiont is Julie Dion's boutique studio for design engineering, AI-powered products, and full-stack builds — from first sketch to final deploy."
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary button label",
+      "default": "Start a Project"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_url",
+      "label": "Primary button URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary button label",
+      "default": "See Our Work →"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_url",
+      "label": "Secondary button URL"
+    }
+  ],
+  "presets": [
+    { "name": "Hero" }
+  ]
+}
+{% endschema %}

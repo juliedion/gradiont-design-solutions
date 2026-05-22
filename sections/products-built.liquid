@@ -1,0 +1,182 @@
+<section class="section section--lg" id="work">
+  <div class="container">
+
+    <div class="section__header">
+      <span class="eyebrow">Selected Work</span>
+      <h2>Products built. Problems solved.</h2>
+      <div class="divider"></div>
+      <p>From enterprise UX to full-stack launches — here's a look at what we've shipped.</p>
+    </div>
+
+    <div class="work-grid">
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'project' -%}
+          <div class="work-card" {{ block.shopify_attributes }}>
+            <div class="work-card__image">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | img_url: '800x' }}"
+                  alt="{{ block.settings.title }}"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <div class="work-card__image-placeholder">{{ block.settings.icon | default: '🏗️' }}</div>
+              {%- endif -%}
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__category">{{ block.settings.category }}</div>
+              <h3 class="work-card__title">{{ block.settings.title }}</h3>
+              <p class="work-card__desc">{{ block.settings.description }}</p>
+              {%- if block.settings.highlight != blank -%}
+                <div class="work-card__highlight">✦ {{ block.settings.highlight }}</div>
+              {%- endif -%}
+              {%- if block.settings.tags != blank -%}
+                <div class="work-card__tags">
+                  {%- assign tags = block.settings.tags | split: ',' -%}
+                  {%- for tag in tags -%}
+                    <span class="work-card__tag">{{ tag | strip }}</span>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+    </div>
+
+    <div class="text-center mt-lg">
+      <a href="/pages/work" class="btn btn--outline">View All Case Studies</a>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Products Built",
+  "blocks": [
+    {
+      "type": "project",
+      "name": "Project Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Project screenshot"
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Placeholder emoji (if no image)",
+          "default": "🏗️"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category & year",
+          "default": "Enterprise UX · 2024"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Project title",
+          "default": "Project Name"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "A brief description of this project and the problem it solved."
+        },
+        {
+          "type": "text",
+          "id": "highlight",
+          "label": "Key result / highlight",
+          "default": "~35% improvement in key metric"
+        },
+        {
+          "type": "text",
+          "id": "tags",
+          "label": "Tags (comma-separated)",
+          "default": "React, Figma, Supabase"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Products Built",
+      "blocks": [
+        {
+          "type": "project",
+          "settings": {
+            "icon": "📺",
+            "category": "Enterprise UX · 2021–2024",
+            "title": "Charter Spectrum",
+            "description": "End-to-end UX/UI for Mobile, Residential, and SMB platforms serving millions of users across the US.",
+            "highlight": "~35% SEO improvement across redesigned flows",
+            "tags": "AEM, Figma Design Systems, Millions of Users"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "icon": "🏃",
+            "category": "Full-Stack Product · 2025",
+            "title": "RunRaise",
+            "description": "Color Run fundraising platform for PTOs and PTAs with student registration, leaderboards, Stripe donations, and admin dashboards.",
+            "highlight": "Zero to launch in 6 weeks",
+            "tags": "Supabase, Stripe Connect, Vercel, React"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "icon": "🛒",
+            "category": "E-Commerce · 2024",
+            "title": "Fort Crazypants",
+            "description": "Shopify dropshipping store with full brand identity, TikTok ad creative, and Amazon Associates integration.",
+            "highlight": "Full brand identity + storefront in 3 weeks",
+            "tags": "Shopify, AutoDS, TikTok Ads, Amazon"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "icon": "📋",
+            "category": "Digital Product",
+            "title": "The PTA/PTO Shoppe",
+            "description": "E-commerce shop for PTO/PTA leaders featuring templates, resources, and digital tools for school communities.",
+            "highlight": "Recurring revenue digital product",
+            "tags": "E-Commerce, Digital Templates, UX Design"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "icon": "🏥",
+            "category": "0-to-1 Healthtech",
+            "title": "Resilix Telenursing",
+            "description": "Full 0-to-1 design and market launch for a telenursing platform in 18 months. 2019 GDUSA Award winner.",
+            "highlight": "GDUSA Award Winner 2019",
+            "tags": "UX Research, Prototyping, WCAG, Healthtech"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "icon": "🏫",
+            "category": "Web Build · Community",
+            "title": "Schalmont PTO Site",
+            "description": "Firebase/Firestore build with real-time data, custom directory, and GitHub auto-deploy. Grew to 2,500+ community followers.",
+            "highlight": "2,500+ community members",
+            "tags": "Firebase, Firestore, GitHub Actions, Community"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

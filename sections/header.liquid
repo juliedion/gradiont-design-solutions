@@ -1,0 +1,79 @@
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+
+    <!-- Logo -->
+    <a href="/" class="site-logo" aria-label="{{ shop.name }} — Home">
+      {%- if section.settings.logo != blank -%}
+        <img
+          src="{{ section.settings.logo | img_url: '200x' }}"
+          alt="{{ shop.name }}"
+          width="160"
+          height="48"
+        >
+      {%- else -%}
+        {%- assign logo_asset = 'gradiont-logo.webp' | asset_url -%}
+        <img
+          src="{{ logo_asset }}"
+          alt="{{ shop.name }}"
+          width="160"
+          height="48"
+          style="height:48px;width:auto;"
+        >
+      {%- endif -%}
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="site-nav" role="navigation" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        <li class="site-nav__item">
+          <a href="/pages/services" class="site-nav__link">Services</a>
+        </li>
+        <li class="site-nav__item">
+          <a href="/pages/work" class="site-nav__link">Work</a>
+        </li>
+        <li class="site-nav__item">
+          <a href="/pages/about" class="site-nav__link">About</a>
+        </li>
+        <li class="site-nav__item">
+          <a href="/pages/creative-brief" class="site-nav__link">Creative Brief</a>
+        </li>
+        <li class="site-nav__item">
+          <a href="/pages/contact" class="site-nav__link btn btn--primary" style="padding:.5rem 1.25rem; margin-left:.5rem;">Contact</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Mobile toggle -->
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <ul class="mobile-nav__list">
+      <li><a href="/"                     class="mobile-nav__link">Home</a></li>
+      <li><a href="/pages/services"       class="mobile-nav__link">Services</a></li>
+      <li><a href="/pages/work"           class="mobile-nav__link">Work</a></li>
+      <li><a href="/pages/about"          class="mobile-nav__link">About</a></li>
+      <li><a href="/pages/creative-brief" class="mobile-nav__link">Creative Brief</a></li>
+      <li><a href="/pages/contact"        class="mobile-nav__link">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image (overrides default)"
+    }
+  ]
+}
+{% endschema %}

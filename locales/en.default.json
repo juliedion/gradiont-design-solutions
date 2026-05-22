@@ -1,0 +1,19 @@
+{
+  "general": {
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out"
+    }
+  },
+  "layout": {
+    "footer": {
+      "copyright": "© {{ year }} {{ shop_name }}"
+    }
+  }
+}
