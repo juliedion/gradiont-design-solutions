@@ -5,13 +5,11 @@
 
       <!-- Brand column -->
       <div class="footer-brand">
-        <a href="/" class="site-logo" aria-label="{{ shop.name }}">
-          <img
-            src="{{ 'gradiont-logo.webp' | asset_url }}"
-            alt="{{ shop.name }}"
-            style="height:42px; width:auto; filter: brightness(0) invert(1) opacity(.9);"
-            loading="lazy"
-          >
+        <a href="{{ routes.root_url }}" class="footer-logo" aria-label="{{ shop.name }}">
+          <div class="footer-logo__est">— Est. 2026 —</div>
+          <div class="footer-logo__name">Gradiont</div>
+          <span class="footer-logo__divider"></span>
+          <div class="footer-logo__sub">Design Solutions</div>
         </a>
         <p>
           Boutique design engineering studio. We design it, we build it, we ship it — from Albany, NY to everywhere.
